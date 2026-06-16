@@ -1,0 +1,137 @@
+.error-page {
+    min-height: 100svh;
+}
+
+.error-shell {
+    display: grid;
+    margin-top: var(--header-height);
+    min-height: calc(100svh - var(--header-height));
+    padding: 0 0 30px;
+    place-items: center;
+}
+
+.error-panel {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(58, 45, 50, 0.08);
+    border-radius: 30px;
+    box-shadow: 0 24px 60px rgba(58, 45, 50, 0.08);
+    display: grid;
+    gap: clamp(24px, 4vw, 60px);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr);
+    padding: clamp(28px, 4vw, 56px);
+    width: min(100%, 1100px);
+}
+
+.error-copy h1 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: 400;
+    line-height: 0.88;
+    margin: 0 0 18px;
+}
+
+.error-copy h2 {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    max-width: 12ch;
+}
+
+.error-copy p {
+    color: rgba(58, 45, 50, 0.76);
+    font-size: 1rem;
+    line-height: 1.85;
+    max-width: 48ch;
+    margin-bottom: 28px;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.error-art {
+    align-items: center;
+    background:
+        radial-gradient(circle at 50% 38%, rgba(242, 180, 101, 0.18), transparent 64%),
+        rgba(255, 255, 255, 0.72);
+    border-radius: 42% 42% 12px 12px;
+    display: flex;
+    justify-content: center;
+    min-height: 360px;
+    position: relative;
+    overflow: hidden;
+}
+
+.error-art::before,
+.error-art::after {
+    border: 1px solid rgba(95, 99, 73, 0.16);
+    border-radius: 50%;
+    content: "";
+    position: absolute;
+}
+
+.error-art::before {
+    height: 260px;
+    inset: 44px auto auto 30px;
+    width: 260px;
+}
+
+.error-art::after {
+    bottom: 22px;
+    height: 150px;
+    right: 18px;
+    width: 150px;
+}
+
+.error-number {
+    color: #5f6349;
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 10vw, 8rem);
+    font-weight: 400;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+}
+
+.error-details {
+    color: rgba(58, 45, 50, 0.7);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    margin-top: 12px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 991.98px) {
+    .error-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .error-art {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .error-shell {
+        padding-top: 0;
+    }
+
+    .error-panel {
+        padding: 22px 18px;
+    }
+
+    .error-actions .btn {
+        width: 100%;
+    }
+
+    .error-art {
+        min-height: 240px;
+    }
+}

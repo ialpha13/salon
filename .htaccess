@@ -1,0 +1,2 @@
+ErrorDocument 404 /salon/404.php
+ErrorDocument 500 /salon/500.php

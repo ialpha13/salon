@@ -1,0 +1,287 @@
+.site-footer.site-footer {
+    background:
+        linear-gradient(180deg, transparent 0 18px, #ffffff 18px 100%);
+    border-top: 0;
+    color: var(--color-text);
+    padding: 70px 0 0;
+    position: relative;
+}
+
+.site-footer.site-footer::before {
+    background:
+        linear-gradient(180deg, rgba(244, 243, 241, 0.98) 0%, #ffffff 32%, #ffffff 100%);
+    clip-path: polygon(
+        0 44%,
+        2.1% 62%,
+        4.3% 41%,
+        6.8% 57%,
+        9.3% 38%,
+        11.8% 69%,
+        14.4% 36%,
+        17% 59%,
+        19.5% 46%,
+        22.2% 68%,
+        24.8% 39%,
+        27.4% 62%,
+        30.1% 43%,
+        32.6% 66%,
+        35.4% 33%,
+        38.1% 58%,
+        40.9% 41%,
+        43.5% 69%,
+        46.1% 35%,
+        48.8% 56%,
+        51.4% 44%,
+        54.2% 64%,
+        56.7% 38%,
+        59.4% 60%,
+        62.1% 40%,
+        64.7% 67%,
+        67.2% 33%,
+        69.5% 57%,
+        72.4% 42%,
+        74.6% 65%,
+        76.8% 36%,
+        79.1% 58%,
+        81.5% 39%,
+        83.6% 66%,
+        85.7% 43%,
+        87.4% 58%,
+        89.8% 34%,
+        91.5% 61%,
+        93.8% 39%,
+        95.6% 64%,
+        97.4% 44%,
+        98.6% 58%,
+        100% 48%,
+        100% 100%,
+        0 100%
+    );
+    content: "";
+    height: 22px;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 0;
+}
+
+.site-footer.site-footer > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.site-footer .footer-main {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    grid-template-columns: minmax(260px, 1.25fr) minmax(120px, 0.6fr) minmax(120px, 0.6fr) minmax(120px, 0.6fr);
+    padding-bottom: 52px;
+}
+
+.site-footer .footer-about {
+    border-right: 1px solid rgba(58, 45, 50, 0.1);
+    min-height: 190px;
+    padding-right: clamp(36px, 6vw, 88px);
+}
+
+.site-footer .footer-brand {
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.site-footer .footer-brand:hover,
+.site-footer a:hover {
+    color: var(--color-purple);
+}
+
+.site-footer .footer-logo {
+    display: block;
+    filter: brightness(0) invert(1);
+    height: 54px;
+    object-fit: contain;
+    width: auto;
+}
+
+.site-footer .footer-title {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 800;
+    margin-bottom: 1.3rem;
+}
+
+.site-footer .footer-text {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 0;
+    max-width: 250px;
+}
+
+.site-footer .footer-links,
+.site-footer .footer-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-footer .footer-links li,
+.site-footer .footer-contact li {
+    margin-bottom: 0.72rem;
+}
+
+.site-footer .footer-links a,
+.site-footer .footer-contact a {
+    color: var(--color-muted);
+    font-size: 0.84rem;
+}
+
+.site-footer .footer-contact i {
+    color: var(--color-beige);
+    margin-right: 0.55rem;
+    width: 16px;
+}
+
+.site-footer .newsletter-form .form-control {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    color: var(--color-white);
+    min-height: 48px;
+    padding: 0.8rem 1.1rem;
+}
+
+.site-footer .newsletter-form .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.site-footer .newsletter-form .form-control:focus {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--color-beige);
+    box-shadow: none;
+    color: var(--color-white);
+}
+
+.site-footer .social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.site-footer .social-links a {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: var(--color-text);
+    display: inline-flex;
+    font-size: 1.02rem;
+    height: auto;
+    justify-content: center;
+    width: auto;
+}
+
+.site-footer .social-links a:hover {
+    background: transparent;
+    color: var(--color-purple);
+    transform: translateY(-2px);
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid rgba(58, 45, 50, 0.08);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    padding: 22px 0;
+    text-align: center;
+}
+
+.floating-actions.floating-actions {
+    bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: fixed;
+    right: 22px;
+    z-index: 1020;
+}
+
+.floating-actions .floating-btn {
+    align-items: center;
+    border-radius: 999px;
+    box-shadow: 0 16px 32px rgba(58, 45, 50, 0.2);
+    color: var(--color-white);
+    display: inline-flex;
+    font-size: 1.25rem;
+    height: 52px;
+    justify-content: center;
+    width: 52px;
+}
+
+.floating-actions .floating-btn:hover {
+    color: var(--color-white);
+    transform: translateY(-3px);
+}
+
+.floating-actions .whatsapp-btn {
+    background: #25d366;
+}
+
+.floating-actions .call-btn {
+    background: var(--color-purple);
+}
+
+@media (max-width: 991.98px) {
+    .site-footer .footer-main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer .footer-about {
+        border-right: 0;
+        border-bottom: 1px solid rgba(58, 45, 50, 0.08);
+        grid-column: 1 / -1;
+        min-height: 0;
+        padding-bottom: 30px;
+        padding-right: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .floating-actions.floating-actions {
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .floating-actions .floating-btn {
+        height: 48px;
+        width: 48px;
+    }
+
+    .site-footer.site-footer {
+        padding-top: 58px;
+    }
+
+    .site-footer .footer-main {
+        gap: 26px;
+        grid-template-columns: 1fr;
+        padding-bottom: 38px;
+    }
+
+    .site-footer .footer-text {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .floating-actions.floating-actions {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .floating-actions .floating-btn {
+        height: 44px;
+        width: 44px;
+    }
+}
