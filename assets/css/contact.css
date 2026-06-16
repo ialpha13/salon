@@ -36,13 +36,13 @@
 
 .contact-eyebrow {
     align-items: center;
-    color: var(--color-text);
+    color: var(--color-purple);
     display: inline-flex;
-    font-size: 0.78rem;
-    font-weight: 700;
-    gap: 20px;
-    letter-spacing: 0.2em;
-    margin-bottom: 12px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    gap: 12px;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
     text-transform: uppercase;
 }
 
@@ -64,65 +64,53 @@
 }
 
 .contact-hero h1 {
-    font-size: clamp(1.75rem, 2.8vw, 2.85rem);
-    line-height: 0.95;
-    margin-bottom: 8px;
+    font-size: clamp(3.15rem, 4.6vw, 4.35rem);
+    line-height: 0.88;
+    margin-bottom: 12px;
     overflow-wrap: anywhere;
 }
 
 .contact-hero-copy p {
-    color: rgba(58, 45, 50, 0.7);
-    font-size: 0.78rem;
-    line-height: 1.55;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.5;
     margin-bottom: 0;
-    max-width: 300px;
+    max-width: 430px;
     overflow-wrap: anywhere;
 }
 
 .send-message-btn,
 .directions-btn {
     align-items: center;
-    background: #171313;
+    background: var(--color-text);
     border: 0;
     border-radius: 999px;
     color: var(--color-white);
     display: inline-flex;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    gap: 24px;
-    justify-content: space-between;
-    letter-spacing: 0.12em;
+    gap: 12px;
+    justify-content: center;
+    letter-spacing: 0.06em;
     max-width: 100%;
-    min-height: 46px;
-    padding: 0 7px 0 26px;
+    min-height: 44px;
+    padding: 0 28px;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
 .contact-hero-btn {
-    background: linear-gradient(90deg, #e1a164 0%, #dda069 68%, #191515 68%);
-}
-
-.send-message-btn i,
-.directions-btn i {
-    align-items: center;
-    background: #171313;
-    border-radius: 50%;
-    display: inline-flex;
-    height: 36px;
-    justify-content: center;
-    width: 36px;
+    background: var(--color-text);
 }
 
 .send-message-btn i,
 .directions-btn i {
     background: transparent;
-    height: auto;
-    width: auto;
 }
 
 .send-message-btn:hover,
 .directions-btn:hover {
+    background: var(--color-accent);
     color: var(--color-white);
     transform: translateY(-2px);
 }
@@ -143,12 +131,12 @@
 .contact-hero-strip a {
     align-items: center;
     border-radius: 999px;
-    color: rgba(58, 45, 50, 0.78);
+    color: var(--color-text);
     display: inline-flex;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 800;
     gap: 8px;
-    letter-spacing: 0.09em;
+    letter-spacing: 0.12em;
     min-height: 34px;
     padding: 0 12px;
     text-transform: uppercase;
@@ -161,12 +149,12 @@
 
 .contact-hero-strip a:hover,
 .contact-hero-strip a:focus-visible {
-    background: #171313;
+    background: var(--color-text);
     color: var(--color-white);
 }
 
 .contact-hero-strip i {
-    color: #d69250;
+    color: var(--color-accent);
     font-size: 0.95rem;
 }
 
@@ -623,7 +611,7 @@
     }
 
     .contact-hero h1 {
-        font-size: clamp(1.9rem, 3vw, 2.8rem);
+        font-size: clamp(3rem, 4.4vw, 4.1rem);
     }
 
     .contact-portrait {
@@ -710,7 +698,9 @@
     }
 
     .contact-hero h1 {
-        font-size: clamp(1.85rem, 10vw, 2.8rem);
+        font-size: clamp(2.35rem, 11.5vw, 3.45rem);
+        line-height: 0.98;
+        max-width: 11ch;
     }
 
     .contact-hero-copy p {
@@ -809,7 +799,8 @@
     }
 
     .contact-hero h1 {
-        font-size: clamp(1.9rem, 11vw, 2.6rem);
+        font-size: clamp(2.15rem, 12vw, 3.05rem);
+        line-height: 0.98;
         margin-bottom: 12px;
         max-width: 10ch;
     }

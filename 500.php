@@ -22,7 +22,7 @@ include __DIR__ . '/includes/header.php';
                     <a href="index.php" class="btn btn-brand">Back to Home</a>
                     <a href="contact.php" class="btn btn-outline-brand">Contact Us</a>
                 </div>
-                <div class="error-details">Lumière Salon</div>
+                <div class="error-details">Salon</div>
             </div>
 
             <div class="error-art" aria-hidden="true">

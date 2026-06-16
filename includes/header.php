@@ -1,5 +1,5 @@
 <?php
-$pageTitle = $pageTitle ?? 'Lumiere Salon';
+$pageTitle = $pageTitle ?? 'Salon';
 $pageDescription = $pageDescription ?? 'A premium hair salon for modern cuts, soft color, and healthy hair.';
 $bodyClass = $bodyClass ?? '';
 $activePage = $activePage ?? '';
@@ -11,7 +11,7 @@ $extraCss = $extraCss ?? [];
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?php echo htmlspecialchars($pageDescription, ENT_QUOTES, 'UTF-8'); ?>">
-    <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?> | LUMIERE SALON</title>
+    <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?> | SALON</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@ $extraCss = $extraCss ?? [];
     <header class="site-header fixed-top">
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand logo-brand" href="index.php" aria-label="Lumiere Salon home">
+                <a class="navbar-brand logo-brand" href="index.php" aria-label="Salon home">
                     <img src="assets/images/salonlogo.png" alt="Salon logo" class="site-logo">
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">

@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Contact';
-$pageDescription = 'Contact Lumiere Salon to book an appointment, ask a question, or find our studio.';
+$pageDescription = 'Contact Salon to book an appointment, ask a question, or find our studio.';
 $bodyClass = 'contact-page';
 $activePage = 'contact';
 $extraCss = ['assets/css/contact.css'];
@@ -135,7 +135,7 @@ include __DIR__ . '/includes/header.php';
             <div class="map-layout">
                 <div class="map-panel reveal">
                     <iframe
-                        title="Map to Lumiere Salon"
+                        title="Map to Salon"
                         src="https://www.google.com/maps?q=123%20Beauty%20Street%20New%20York%20NY&output=embed"
                         loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>

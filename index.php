@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Luxury Hair Salon Homepage';
-$pageDescription = 'Lumiere Salon is a premium hair studio for precision cuts, soft color, healthy hair, and calm modern beauty experiences.';
+$pageDescription = 'Salon is a premium hair studio for precision cuts, soft color, healthy hair, and calm modern beauty experiences.';
 $bodyClass = 'home-page';
 $activePage = 'home';
 $extraCss = ['assets/css/home.css'];
@@ -11,27 +11,48 @@ include __DIR__ . '/includes/header.php';
 
 <main>
     <section class="hero-section d-flex align-items-center position-relative overflow-hidden" id="home">
+        <div class="hero-ambient" aria-hidden="true">
+            <span class="hero-glow hero-glow-one"></span>
+            <span class="hero-glow hero-glow-two"></span>
+            <span class="hero-glow hero-glow-three"></span>
+            <span class="hero-spark hero-spark-one"></span>
+            <span class="hero-spark hero-spark-two"></span>
+            <span class="hero-spark hero-spark-three"></span>
+        </div>
         <span class="petal petal-one" aria-hidden="true"></span>
         <span class="petal petal-two" aria-hidden="true"></span>
         <span class="petal petal-three" aria-hidden="true"></span>
         <span class="petal petal-four" aria-hidden="true"></span>
 
         <div class="container hero-collage">
-            <div class="hero-small-badge reveal reveal-delay-1">
-                <div class="scallop-frame">
-                    <img src="assets/images/hero/salonheroimg1.webp" alt="Healthy salon hair detail">
-                </div>
-                <p>To have thick<br>and healthy hair</p>
-            </div>
-
             <div class="hero-copy reveal">
-                <h1 class="hero-title mb-0">Fall in love with your hair again</h1>
-                <a href="services.php" class="hero-book-btn">Services</a>
+                <p class="hero-kicker">Modern color, cuts &amp; care</p>
+                <h1 class="hero-title mb-0">
+                    <span>Fall in love</span>
+                    <span>with your hair</span>
+                    <span>again</span>
+                </h1>
+                <div class="hero-actions">
+                    <a href="services.php" class="hero-book-btn">Explore Services</a>
+                </div>
             </div>
 
             <div class="hero-main-portrait reveal reveal-delay-1">
                 <span class="portrait-outline" aria-hidden="true"></span>
+                <span class="portrait-shine" aria-hidden="true"></span>
                 <img src="assets/images/hero/salonheroimg2.webp" alt="Editorial portrait of a premium hair salon styling session">
+            </div>
+
+            <div class="hero-orbit" aria-hidden="true">
+                <span class="orbit-ring"></span>
+                <span class="orbit-dot orbit-dot-one"></span>
+                <span class="orbit-dot orbit-dot-two"></span>
+                <span class="orbit-photo orbit-photo-one">
+                    <img src="assets/images/hero/salonheroimg1.webp" alt="">
+                </span>
+                <span class="orbit-photo orbit-photo-two">
+                    <img src="assets/images/secondsection.webp" alt="">
+                </span>
             </div>
 
             <form class="hero-booking-form reveal reveal-delay-2" action="contact.php" method="post">
@@ -61,6 +82,10 @@ include __DIR__ . '/includes/header.php';
                 <span class="stat-number">14</span>
                 <span class="stat-label">Years of haircare<br>knowledge</span>
             </div>
+
+            <div class="hero-scroll-cue" aria-hidden="true">
+                <span></span>
+            </div>
         </div>
     </section>
 
@@ -73,11 +98,11 @@ include __DIR__ . '/includes/header.php';
                             <i class="fa-solid fa-clover"></i>
                         </span>
                         <div>
-                            <h2>Hair Care Lab<br>by Lumiere</h2>
+                            <h2>Hair Care Lab<br>by Salon</h2>
                             <p>
-                                At Lumiere Salon, we believe beautiful hair starts with confidence, education, and personalized care. Our stylists help you understand your hair, your routine, and the treatments that keep it healthy between visits.
+                                At Salon, we believe beautiful hair starts with confidence, education, and personalized care. Our stylists help you understand your hair, your routine, and the treatments that keep it healthy between visits.
                             </p>
-                            <a href="about.php" class="lab-button">See More</a>
+                            <a href="about.php" class="lab-button hero-form-btn">See More</a>
                         </div>
                     </div>
                 </div>
@@ -85,9 +110,6 @@ include __DIR__ . '/includes/header.php';
                     <div class="lab-video reveal reveal-delay-1">
                         <span class="lab-video-ring" aria-hidden="true"></span>
                         <img src="assets/images/secondsection.webp" alt="Salon haircare video preview">
-                        <button type="button" class="lab-play" aria-label="Play salon haircare preview">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
                     </div>
                 </div>
             </div>
@@ -120,106 +142,38 @@ include __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <section class="about-salon-section">
-        <div class="container">
-            <div class="about-salon-card reveal">
-                <div class="about-salon-image">
-                    <img src="assets/images/secondsection.webp" alt="Stylist caring for a client's hair in the salon">
-                </div>
-                <div class="about-salon-content">
-                    <h2>About Our Salon</h2>
-                    <div class="about-feature">
-                        <span class="about-icon" aria-hidden="true">
-                            <i class="fa-solid fa-award"></i>
-                        </span>
-                        <div>
-                            <h3>Experienced Stylists</h3>
-                            <p>Each stylist completes yearly training, mastering new cutting and coloring techniques to provide top-quality results.</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <span class="about-icon" aria-hidden="true">
-                            <i class="fa-solid fa-shield-heart"></i>
-                        </span>
-                        <div>
-                            <h3>Hair &amp; Scalp Protection</h3>
-                            <p>We use protective solutions in all chemical treatments to ensure optimal care during every salon visit.</p>
-                        </div>
-                    </div>
-                    <div class="about-feature">
-                        <span class="about-icon" aria-hidden="true">
-                            <i class="fa-solid fa-fingerprint"></i>
-                        </span>
-                        <div>
-                            <h3>Stylist Aftercare</h3>
-                            <p>Our stylists provide personalized aftercare advice to help you maintain your hairstyle and keep it looking fresh for longer.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="gallery-section lookbook-section" id="gallery">
         <div class="container">
             <div class="lookbook-header">
                 <div class="lookbook-title reveal">
                     <p class="lookbook-eyebrow">Our Lookbook</p>
-                    <h2>Hair Moments<br>Worth Saving</h2>
                 </div>
                 <div class="lookbook-note reveal reveal-delay-1">
-                    <p>A curated gallery of soft color, lived-in waves, polished cuts, and salon transformations.</p>
+                    <a href="#gallery" class="lookbook-button">Gallery</a>
                 </div>
             </div>
 
-            <div class="lookbook-filters reveal">
-                <button type="button" class="filter-pill active">All</button>
-                <button type="button" class="filter-pill">Color</button>
-                <button type="button" class="filter-pill">Balayage</button>
-                <button type="button" class="filter-pill">Cuts</button>
-                <button type="button" class="filter-pill">Styling</button>
-            </div>
-
-            <div class="lookbook-grid reveal reveal-delay-1">
-                <article class="look-card look-card-tall">
+            <div class="lookbook-wall reveal reveal-delay-1">
+                <article class="look-card look-card-large">
                     <img src="assets/images/gallery/gallery1.png" alt="Soft golden dimensional balayage">
-                    <div class="look-card-content">
-                        <span>Balayage</span>
-                        <h3>Soft Golden Dimension</h3>
-                        <a href="contact.php">Book this look <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
                 </article>
-                <article class="look-card">
+                <article class="look-card look-card-small look-card-tl">
                     <img src="assets/images/hero/salonheroimg1.webp" alt="Warm brunette gloss hairstyle">
-                    <div class="look-card-content">
-                        <span>Color</span>
-                        <h3>Warm Brunette Gloss</h3>
-                        <a href="contact.php">Book this look <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
                 </article>
-                <article class="look-card look-card-wide">
-                    <img src="assets/images/gallery/gallery1.png" alt="Loose editorial blonde waves">
-                    <div class="look-card-content">
-                        <span>Styling</span>
-                        <h3>Loose Editorial Waves</h3>
-                        <a href="contact.php">Book this look <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
+                <article class="look-card look-card-small look-card-tr">
+                    <img src="assets/images/gallery/gallery2.png" alt="Loose editorial blonde waves">
                 </article>
-                <article class="look-card">
+                <article class="look-card look-card-small look-card-ml">
                     <img src="assets/images/hero/salonheroimg2.webp" alt="Face framing layered cut">
-                    <div class="look-card-content">
-                        <span>Cuts</span>
-                        <h3>Face-Framing Layers</h3>
-                        <a href="contact.php">Book this look <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
                 </article>
-                <article class="look-card look-card-wide">
+                <article class="look-card look-card-small look-card-mr">
                     <img src="assets/images/secondsection.webp" alt="Dimensional blonde waves salon transformation">
-                    <div class="look-card-content">
-                        <span>Signature Look</span>
-                        <h3>Dimensional Blonde Waves</h3>
-                        <a href="contact.php">Book this look <i class="fa-solid fa-arrow-right-long"></i></a>
-                    </div>
+                </article>
+                <article class="look-card look-card-small look-card-bl">
+                    <img src="assets/images/gallery/8.png" alt="Soft blonde salon finish">
+                </article>
+                <article class="look-card look-card-small look-card-br">
+                    <img src="assets/images/gallery/6.png" alt="Long glossy waves hairstyle">
                 </article>
             </div>
         </div>
@@ -345,18 +299,6 @@ include __DIR__ . '/includes/header.php';
         </div>
     </section>
 
-    <section class="final-cta-section section-padding">
-        <div class="container">
-            <div class="final-cta text-center reveal">
-                <p class="eyebrow mb-3">Book Your Visit</p>
-                <h2 class="section-title mb-4">Ready for Your Next Hair Moment?</h2>
-                <p class="section-lead mx-auto mb-4">
-                    Book your visit today and let our stylists create a look that feels fresh, confident, and beautifully you.
-                </p>
-                <a href="contact.php" class="btn btn-brand">Book Appointment</a>
-            </div>
-        </div>
-    </section>
 </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

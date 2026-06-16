@@ -2,12 +2,16 @@
         <div class="container">
             <div class="footer-main">
                 <div class="footer-about">
-                    <a class="footer-brand logo-brand" href="index.php">
-                        <img src="assets/images/salonlogo.png" alt="Salon logo" class="footer-logo">
-                    </a>
-                    <p class="footer-text mt-3">
-                        Lumiere Salon is about helping women feel confident in their own beauty.
-                    </p>
+                    <div class="footer-brand-block">
+                        <a class="footer-brand logo-brand" href="index.php" aria-label="Salon home">
+                            <img src="assets/images/salonlogo.png" alt="Salon logo" class="site-logo footer-logo">
+                        </a>
+                        <div class="footer-brand-copy">
+                            <p class="footer-text">
+                                Calm cuts, soft color, and healthy hair with a quiet modern touch.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="footer-column">
@@ -41,7 +45,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p class="mb-0">&copy; <?php echo date('Y'); ?> Lumiere Salon</p>
+                <p class="mb-0">&copy; <?php echo date('Y'); ?> Salon</p>
             </div>
         </div>
     </footer>

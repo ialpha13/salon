@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Services';
-$pageDescription = 'Explore Lumiere Salon services for thoughtful haircuts, color, balayage, treatments, bridal styling, and finishing.';
+$pageDescription = 'Explore Salon services for thoughtful haircuts, color, balayage, treatments, bridal styling, and finishing.';
 $bodyClass = 'services-page';
 $activePage = 'services';
 $extraCss = ['assets/css/services.css'];
@@ -62,7 +62,7 @@ include __DIR__ . '/includes/header.php';
                     <h1>Crafted<br>for your<br>best hair days.</h1>
                     <span class="services-title-line" aria-hidden="true"></span>
                     <p>
-                        Every service at Lumiere Salon is thoughtfully designed around your hair, your lifestyle, and the results you want to feel every day.
+                        Every service at Salon is thoughtfully designed around your hair, your lifestyle, and the results you want to feel every day.
                     </p>
                     <a href="#service-list" class="services-hero-btn">
                         <span>View All Services</span>

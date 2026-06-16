@@ -7,10 +7,103 @@ main {
         radial-gradient(ellipse 260px 150px at calc(50% + 190px) 60%, rgba(242, 180, 101, 0.48), transparent 70%),
         radial-gradient(ellipse 220px 170px at calc(50% + 350px) 74%, rgba(177, 186, 227, 0.72), transparent 70%),
         transparent;
-    height: clamp(540px, 78svh, 640px);
+    height: clamp(500px, 74svh, 600px);
     margin-top: var(--header-height);
     min-height: 0;
     padding: 0;
+    isolation: isolate;
+    --hero-shift-x: 0px;
+    --hero-shift-y: 0px;
+}
+
+.hero-section::before {
+    background:
+        linear-gradient(115deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.38) 44%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(circle at 28% 48%, rgba(255, 255, 255, 0.26), transparent 22%);
+    content: "";
+    inset: 0;
+    mix-blend-mode: soft-light;
+    opacity: 0.8;
+    pointer-events: none;
+    position: absolute;
+    transform: translateX(-22%);
+    z-index: 1;
+    animation: heroSweep 8s ease-in-out infinite;
+}
+
+.hero-ambient {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0;
+}
+
+.hero-glow,
+.hero-spark {
+    display: block;
+    position: absolute;
+}
+
+.hero-glow {
+    border-radius: 50%;
+    filter: blur(4px);
+    opacity: 0.8;
+    transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0);
+}
+
+.hero-glow-one {
+    background: rgba(242, 180, 101, 0.34);
+    height: 250px;
+    left: 13%;
+    top: 14%;
+    width: 250px;
+    animation: heroFloat 9s ease-in-out infinite;
+}
+
+.hero-glow-two {
+    background: rgba(177, 186, 227, 0.42);
+    height: 330px;
+    right: 8%;
+    top: 14%;
+    width: 330px;
+    animation: heroFloat 11s ease-in-out -2s infinite reverse;
+}
+
+.hero-glow-three {
+    background: rgba(119, 93, 166, 0.16);
+    bottom: 9%;
+    height: 270px;
+    left: 41%;
+    width: 270px;
+    animation: heroPulse 7s ease-in-out infinite;
+}
+
+.hero-spark {
+    background: var(--color-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 24px rgba(242, 180, 101, 0.45);
+    height: 7px;
+    opacity: 0.78;
+    width: 7px;
+}
+
+.hero-spark-one {
+    left: 32%;
+    top: 22%;
+    animation: heroSpark 5.8s ease-in-out infinite;
+}
+
+.hero-spark-two {
+    right: 27%;
+    top: 64%;
+    animation: heroSpark 6.4s ease-in-out -1.4s infinite;
+}
+
+.hero-spark-three {
+    background: var(--color-blue);
+    left: 55%;
+    top: 13%;
+    animation: heroSpark 7s ease-in-out -2.2s infinite;
 }
 
 .hero-collage {
@@ -23,39 +116,86 @@ main {
 
 .hero-copy {
     left: clamp(24px, 3.15vw, 44px);
-    max-width: 405px;
+    max-width: 455px;
     position: absolute;
-    top: 40%;
+    top: 28%;
     z-index: 4;
+    transform: translate3d(calc(var(--hero-shift-x) * -0.28), calc(var(--hero-shift-y) * -0.2), 0);
+}
+
+.hero-kicker {
+    align-items: center;
+    color: var(--color-purple);
+    display: inline-flex;
+    font-size: 0.76rem;
+    font-weight: 800;
+    gap: 10px;
+    letter-spacing: 0.18em;
+    margin: 0 0 18px;
+    text-transform: uppercase;
+}
+
+.hero-kicker::before {
+    background: var(--color-accent);
+    border-radius: 999px;
+    content: "";
+    height: 8px;
+    width: 34px;
 }
 
 .hero-title {
     color: var(--color-text);
     font-family: var(--font-heading);
-    font-size: clamp(3rem, 4vw, 3.55rem);
+    font-size: clamp(3.15rem, 4.6vw, 4.35rem);
     font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 0.94;
+    letter-spacing: 0;
+    line-height: 0.88;
+    text-wrap: balance;
+}
+
+.hero-title span {
+    display: block;
+    overflow: hidden;
+    animation: titleLift 0.9s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+.hero-title span:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hero-title span:nth-child(3) {
+    color: transparent;
+    background: linear-gradient(92deg, var(--color-accent), var(--color-purple) 56%, var(--color-text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation-delay: 0.2s;
+}
+
+.hero-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
 }
 
 .hero-book-btn {
     align-items: center;
-    background: var(--color-accent);
+    background: var(--color-text);
     border-radius: 999px;
-    color: var(--color-text);
+    color: var(--color-white);
     display: inline-flex;
     font-size: 0.78rem;
     font-weight: 800;
     justify-content: center;
     letter-spacing: 0.06em;
-    margin-top: 24px;
     min-height: 44px;
     padding: 0 28px;
     text-transform: uppercase;
 }
 
 .hero-book-btn:hover {
-    background: var(--color-purple);
+    background: var(--color-accent);
     color: var(--color-white);
     transform: translateY(-2px);
 }
@@ -70,8 +210,8 @@ main {
     aspect-ratio: 0.74;
     background: rgba(242, 180, 101, 0.28);
     border-radius: 50%;
-    height: 300px;
-    left: 42%;
+    height: 320px;
+    left: 42.5%;
     max-width: none;
     overflow: visible;
     position: absolute;
@@ -79,21 +219,23 @@ main {
     transform: none;
     width: 239px;
     z-index: 3;
+    animation: none;
 }
 
 .hero-main-portrait img,
 .hero-side-portrait img,
-.scallop-frame img {
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-}
-
 .hero-main-portrait img {
     border-radius: 50%;
-    object-position: center;
+    height: 100%;
+    object-position: 50% 30%;
+    object-fit: cover;
     position: relative;
     z-index: 2;
+    box-shadow: 0 30px 70px rgba(58, 45, 50, 0.18);
+    animation: none;
+    transform: scale(1.1);
+    transform-origin: center;
+    width: 100%;
 }
 
 .portrait-outline {
@@ -121,6 +263,102 @@ main {
     z-index: 1;
 }
 
+.portrait-shine {
+    border-radius: 50%;
+    inset: 4%;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+}
+
+.portrait-shine::after {
+    background: linear-gradient(120deg, transparent 15%, rgba(255, 255, 255, 0.48) 47%, transparent 68%);
+    content: "";
+    height: 130%;
+    left: -90%;
+    position: absolute;
+    top: -15%;
+    transform: rotate(12deg);
+    width: 46%;
+    animation: none;
+}
+
+.hero-orbit {
+    height: 360px;
+    left: 33%;
+    pointer-events: none;
+    position: absolute;
+    top: 98px;
+    transform: translate3d(calc(var(--hero-shift-x) * 0.2), calc(var(--hero-shift-y) * 0.18), 0);
+    width: 360px;
+    z-index: 2;
+}
+
+.orbit-ring {
+    border: 1px dashed rgba(119, 93, 166, 0.22);
+    border-radius: 50%;
+    inset: 32px;
+    position: absolute;
+    transform: rotate(-16deg);
+    animation: orbitSpin 19s linear infinite;
+}
+
+.orbit-dot {
+    border-radius: 50%;
+    display: block;
+    position: absolute;
+}
+
+.orbit-dot-one {
+    background: var(--color-accent);
+    height: 15px;
+    left: 55px;
+    top: 154px;
+    width: 15px;
+    animation: bobDot 5.4s ease-in-out infinite;
+}
+
+.orbit-dot-two {
+    background: var(--color-blue);
+    height: 24px;
+    right: 43px;
+    top: 90px;
+    width: 24px;
+    animation: bobDot 5.8s ease-in-out -1.3s infinite;
+}
+
+.orbit-photo {
+    border: 5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 50%;
+    box-shadow: 0 18px 36px rgba(58, 45, 50, 0.14);
+    display: block;
+    overflow: hidden;
+    position: absolute;
+}
+
+.orbit-photo img {
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+.orbit-photo-one {
+    height: 76px;
+    left: 18px;
+    top: 60px;
+    width: 76px;
+    animation: orbitPhoto 7s ease-in-out infinite;
+}
+
+.orbit-photo-two {
+    bottom: 28px;
+    height: 88px;
+    right: 28px;
+    width: 88px;
+    animation: orbitPhoto 8s ease-in-out -2s infinite reverse;
+}
+
 .hero-booking-form {
     background: rgba(255, 255, 255, 0.72);
     border: 1px solid rgba(58, 45, 50, 0.09);
@@ -133,6 +371,15 @@ main {
     top: 10.5%;
     width: min(32vw, 360px);
     z-index: 4;
+    backdrop-filter: blur(18px);
+    transform: translate3d(calc(var(--hero-shift-x) * -0.16), calc(var(--hero-shift-y) * -0.12), 0);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.hero-booking-form:hover,
+.hero-booking-form:focus-within {
+    border-color: rgba(119, 93, 166, 0.24);
+    box-shadow: 0 26px 70px rgba(58, 45, 50, 0.13);
 }
 
 .hero-form-kicker {
@@ -213,36 +460,6 @@ main {
     transform: translateY(-1px);
 }
 
-.hero-small-badge {
-    left: 4.86%;
-    position: absolute;
-    text-align: center;
-    top: 0.75%;
-    width: 88px;
-    z-index: 5;
-}
-
-.scallop-frame {
-    aspect-ratio: 1;
-    background: var(--color-accent);
-    clip-path: polygon(100% 50%,95.67% 56.64%,98.55% 64.43%,92.42% 70.04%,92.34% 78.34%,84.46% 80.95%,80.9% 88.44%,72.6% 88.3%,66.66% 94.1%,58.88% 91.2%,51.77% 95.47%,44.97% 90.72%,37.01% 93.06%,31.49% 86.87%,23.23% 86.42%,20.2% 78.69%,12.52% 75.56%,13.01% 67.27%,6.94% 61.6%,10.25% 53.99%,6.35% 46.67%,10.96% 39.77%,8.28% 31.92%,15.12% 27.22%,16.25% 19%,24.27% 16.88%,28.36% 9.66%,36.6% 10.64%,43.04% 5.41%,50.29% 9.44%,57.76% 5.82%,63.89% 11.41%,72.17% 10.89%,75.86% 18.32%,83.75% 20.9%,84.43% 29.18%,90.96% 34.31%,87.87% 42.01%);
-    height: 80px;
-    overflow: hidden;
-    padding: 10px;
-    width: 80px;
-}
-
-.scallop-frame img {
-    border-radius: 50%;
-}
-
-.hero-small-badge p {
-    color: var(--color-muted);
-    font-size: 0.72rem;
-    line-height: 1.3;
-    margin: 10px 0 0;
-}
-
 .hero-side-portrait {
     aspect-ratio: 0.72;
     background: rgba(242, 180, 101, 0.72);
@@ -290,6 +507,7 @@ main {
     top: 49%;
     width: 178px;
     z-index: 2;
+    animation: statPulse 5.5s ease-in-out infinite;
 }
 
 .hero-stat::before {
@@ -345,6 +563,7 @@ main {
     left: 45%;
     top: 5%;
     width: 1px;
+    animation: petalDrift 7s ease-in-out infinite;
 }
 
 .petal-two {
@@ -362,15 +581,177 @@ main {
     left: 39%;
     transform: rotate(65deg);
     width: 16px;
+    animation: petalDrift 6.5s ease-in-out -1.7s infinite;
+}
+
+.hero-scroll-cue {
+    align-items: center;
+    border: 1px solid rgba(58, 45, 50, 0.16);
+    border-radius: 999px;
+    bottom: 28px;
+    display: inline-flex;
+    height: 48px;
+    justify-content: center;
+    left: 50%;
+    position: absolute;
+    transform: translateX(-50%);
+    width: 28px;
+    z-index: 5;
+}
+
+.hero-scroll-cue span {
+    background: var(--color-purple);
+    border-radius: 999px;
+    display: block;
+    height: 7px;
+    width: 4px;
+    animation: scrollCue 1.7s ease-in-out infinite;
+}
+
+@keyframes heroSweep {
+    0%, 100% {
+        transform: translateX(-28%);
+        opacity: 0.35;
+    }
+    48% {
+        transform: translateX(28%);
+        opacity: 0.7;
+    }
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0) scale(1);
+    }
+    50% {
+        transform: translate3d(calc(var(--hero-shift-x) + 18px), calc(var(--hero-shift-y) - 16px), 0) scale(1.06);
+    }
+}
+
+@keyframes heroPulse {
+    0%, 100% {
+        transform: translate3d(var(--hero-shift-x), var(--hero-shift-y), 0) scale(0.92);
+        opacity: 0.42;
+    }
+    50% {
+        transform: translate3d(calc(var(--hero-shift-x) - 14px), calc(var(--hero-shift-y) + 12px), 0) scale(1.1);
+        opacity: 0.72;
+    }
+}
+
+@keyframes heroSpark {
+    0%, 100% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.35;
+    }
+    45% {
+        transform: translateY(-22px) scale(1.3);
+        opacity: 0.92;
+    }
+}
+
+@keyframes titleLift {
+    0% {
+        opacity: 0;
+        transform: translateY(34px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes portraitHover {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: 12px;
+    }
+}
+
+@keyframes portraitImagePan {
+    0% {
+        object-position: 48% 50%;
+    }
+    100% {
+        object-position: 56% 48%;
+    }
+}
+
+@keyframes portraitShine {
+    0%, 35% {
+        left: -90%;
+    }
+    64%, 100% {
+        left: 120%;
+    }
+}
+
+@keyframes orbitSpin {
+    to {
+        transform: rotate(344deg);
+    }
+}
+
+@keyframes bobDot {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-14px);
+    }
+}
+
+@keyframes orbitPhoto {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-4deg);
+    }
+    50% {
+        transform: translate3d(12px, -12px, 0) rotate(5deg);
+    }
+}
+
+@keyframes statPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+@keyframes petalDrift {
+    0%, 100% {
+        margin-top: 0;
+    }
+    50% {
+        margin-top: -14px;
+    }
+}
+
+@keyframes scrollCue {
+    0%, 100% {
+        opacity: 0.28;
+        transform: translateY(-8px);
+    }
+    45% {
+        opacity: 1;
+        transform: translateY(8px);
+    }
+}
+
+body.home-page .section-padding {
+    padding: 86px 0;
 }
 
 .intro-section.lab-section {
     background:
-        radial-gradient(ellipse 300px 175px at 24% 46%, rgba(242, 180, 101, 0.28), transparent 70%),
-        radial-gradient(ellipse 300px 210px at 71% 58%, rgba(242, 180, 101, 0.22), transparent 72%),
-        radial-gradient(ellipse 260px 200px at 82% 68%, rgba(177, 186, 227, 0.5), transparent 72%),
+        radial-gradient(ellipse 320px 190px at 24% 44%, rgba(242, 180, 101, 0.22), transparent 72%),
+        radial-gradient(ellipse 320px 220px at 72% 58%, rgba(177, 186, 227, 0.22), transparent 72%),
+        radial-gradient(ellipse 240px 180px at 82% 68%, rgba(119, 93, 166, 0.12), transparent 72%),
         transparent;
-    padding: 58px 0 64px;
+    padding: 20px 0 32px;
 }
 
 .lab-copy {
@@ -415,32 +796,39 @@ main {
 
 .lab-button {
     align-items: center;
-    background: var(--color-accent);
+    background: var(--color-text);
     border-radius: 999px;
-    color: var(--color-text);
+    color: var(--color-white);
     display: inline-flex;
     font-size: 0.82rem;
     font-weight: 800;
     justify-content: center;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
     min-height: 48px;
     padding: 0 28px;
     text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.lab-button.hero-form-btn {
+    margin-top: 0;
+    min-height: 44px;
+    padding: 0 20px;
+    width: auto;
 }
 
 .lab-button:hover {
-    background: var(--color-purple);
-    color: var(--color-white);
+    background: var(--color-accent);
+    color: var(--color-text);
     transform: translateY(-2px);
 }
 
 .lab-video {
     aspect-ratio: 1;
-    border: 1px solid rgba(58, 45, 50, 0.13);
     border-radius: 50%;
+    overflow: hidden;
     margin: 0 auto;
     max-width: 360px;
-    padding: 28px;
     position: relative;
 }
 
@@ -460,35 +848,18 @@ main {
     z-index: 1;
 }
 
-.lab-play {
-    align-items: center;
-    background: transparent;
-    border: 0;
-    color: var(--color-white);
-    display: inline-flex;
-    font-size: 4.6rem;
-    inset: 0;
-    justify-content: center;
-    line-height: 1;
-    margin: auto;
-    padding: 0;
-    position: absolute;
-    text-shadow: 0 8px 26px rgba(58, 45, 50, 0.24);
-    z-index: 2;
-}
-
-.lab-play i {
-    margin-left: 10px;
-}
-
 .questions-section {
-    background: transparent;
-    padding: 58px 0 64px;
+    background:
+        radial-gradient(ellipse 280px 170px at 20% 22%, rgba(242, 180, 101, 0.2), transparent 72%),
+        radial-gradient(ellipse 250px 160px at 82% 78%, rgba(177, 186, 227, 0.24), transparent 72%),
+        transparent;
+    padding: 22px 0 38px;
 }
 
 .questions-copy {
     margin: 0 auto;
     max-width: 1050px;
+    padding: 34px 28px;
     text-align: center;
 }
 
@@ -562,87 +933,13 @@ main {
     width: 34px;
 }
 
-.about-salon-section {
-    background: transparent;
-    padding: 54px 0 68px;
-}
-
-.about-salon-card {
-    align-items: center;
-    display: grid;
-    gap: clamp(34px, 5vw, 64px);
-    grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.92fr);
-    margin: 0 auto;
-    max-width: 1110px;
-    min-width: 0;
-}
-
-.about-salon-image {
-    aspect-ratio: 1.56;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.about-salon-image img {
-    height: 100%;
-    object-fit: cover;
-    width: 100%;
-}
-
-.about-salon-content h2 {
-    color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: clamp(1.7rem, 2.2vw, 2.15rem);
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 28px;
-}
-
-.about-feature {
-    align-items: flex-start;
-    display: grid;
-    gap: 18px;
-    grid-template-columns: 44px minmax(0, 1fr);
-    margin-bottom: 24px;
-}
-
-.about-feature:last-child {
-    margin-bottom: 0;
-}
-
-.about-icon {
-    align-items: center;
-    border: 2px solid var(--color-accent);
-    color: var(--color-purple);
-    display: inline-flex;
-    font-size: 1.35rem;
-    height: 42px;
-    justify-content: center;
-    width: 42px;
-}
-
-.about-feature h3 {
-    color: var(--color-text);
-    font-size: 0.95rem;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 7px;
-}
-
-.about-feature p {
-    color: var(--color-text);
-    font-size: 0.92rem;
-    line-height: 1.45;
-    margin: 0;
-}
-
 .gallery-section.lookbook-section {
     background:
         radial-gradient(ellipse 360px 240px at 14% 11%, rgba(242, 180, 101, 0.22), transparent 70%),
         radial-gradient(ellipse 300px 220px at 86% 12%, rgba(177, 186, 227, 0.28), transparent 70%),
         transparent;
     overflow: hidden;
-    padding: 76px 0 92px;
+    padding: 54px 0 40px;
     position: relative;
 }
 
@@ -674,7 +971,7 @@ main {
     display: grid;
     gap: 40px;
     grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
-    margin: 0 auto 42px;
+    margin: 0 auto 28px;
     max-width: 1200px;
     position: relative;
     z-index: 1;
@@ -705,51 +1002,38 @@ main {
 
 .lookbook-note {
     align-self: center;
-    color: var(--color-text);
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.65;
+    display: flex;
+    justify-content: flex-end;
     padding-bottom: 10px;
 }
 
-.lookbook-note p {
-    border-bottom: 1px solid rgba(58, 45, 50, 0.2);
-    margin: 0;
-    padding-bottom: 28px;
-}
-
-.lookbook-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin: 0 auto 40px;
-    max-width: 850px;
-    position: relative;
-    z-index: 1;
-}
-
-.filter-pill {
-    background: rgba(255, 255, 255, 0.42);
-    border: 1px solid rgba(58, 45, 50, 0.16);
+.lookbook-button {
+    align-items: center;
+    background: var(--color-text);
     border-radius: 999px;
-    color: var(--color-text);
-    font-size: 0.9rem;
-    min-width: 92px;
-    padding: 12px 26px;
-    white-space: nowrap;
-}
-
-.filter-pill.active {
-    background: #58613b;
-    border-color: #58613b;
     color: var(--color-white);
+    display: inline-flex;
+    font-size: 0.78rem;
+    font-weight: 800;
+    justify-content: center;
+    letter-spacing: 0.06em;
+    min-height: 44px;
+    padding: 0 28px;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
 
-.lookbook-grid {
+.lookbook-button:hover {
+    background: var(--color-accent);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.lookbook-wall {
     display: grid;
-    gap: 18px;
-    grid-template-columns: 1.08fr 0.86fr 0.92fr 0.92fr;
-    grid-template-rows: 260px 260px;
+    gap: clamp(10px, 1.4vw, 18px);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(8, clamp(40px, 5vw, 64px));
     margin: 0 auto;
     max-width: 1200px;
     min-width: 0;
@@ -763,10 +1047,11 @@ main {
     min-height: 0;
     overflow: hidden;
     position: relative;
+    height: 100%;
 }
 
 .look-card::after {
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 22%, rgba(0, 0, 0, 0.72) 100%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 16%, rgba(0, 0, 0, 0.7) 100%);
     content: "";
     inset: 0;
     position: absolute;
@@ -784,61 +1069,66 @@ main {
     transform: scale(1.05);
 }
 
-.look-card-tall {
-    grid-row: span 2;
+.look-card-large {
+    grid-column: 5 / span 4;
+    grid-row: 2 / span 4;
+    transform: rotate(-2deg);
+    z-index: 3;
 }
 
-.look-card-wide {
-    grid-column: span 2;
+.look-card-tl {
+    grid-column: 2 / span 2;
+    grid-row: 1 / span 2;
+    transform: rotate(-7deg);
 }
 
-.look-card-content {
-    bottom: 26px;
-    color: var(--color-white);
-    left: 26px;
-    max-width: calc(100% - 52px);
-    position: absolute;
-    right: 26px;
-    z-index: 2;
+.look-card-tr {
+    grid-column: 9 / span 2;
+    grid-row: 1 / span 2;
+    transform: rotate(6deg);
 }
 
-.look-card-content span {
-    background: rgba(245, 245, 245, 0.45);
-    border-radius: 8px;
-    display: inline-flex;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    margin-bottom: 18px;
-    padding: 8px 13px;
-    text-transform: uppercase;
+.look-card-ml {
+    grid-column: 1 / span 3;
+    grid-row: 3 / span 2;
+    transform: rotate(4deg);
 }
 
-.look-card-content h3 {
-    font-family: var(--font-heading);
-    font-size: clamp(1.55rem, 2.1vw, 2.35rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-    margin-bottom: 24px;
+.look-card-mr {
+    grid-column: 10 / span 3;
+    grid-row: 3 / span 2;
+    transform: rotate(-4deg);
 }
 
-.look-card-content a {
-    align-items: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.42);
-    color: var(--color-white);
-    display: flex;
-    font-size: 0.92rem;
-    font-weight: 600;
-    justify-content: space-between;
-    padding-top: 14px;
+.look-card-bl {
+    grid-column: 3 / span 2;
+    grid-row: 6 / span 2;
+    transform: rotate(7deg);
+}
+
+.look-card-br {
+    grid-column: 8 / span 2;
+    grid-row: 6 / span 2;
+    transform: rotate(-7deg);
+}
+
+.lookbook-wall .look-card:hover {
+    transform: translateY(-3px) rotate(0deg);
+}
+
+.lookbook-wall .look-card-large:hover {
+    transform: translateY(-4px) rotate(0deg);
 }
 
 .experience-section {
     background:
-        radial-gradient(ellipse 300px 200px at 18% 20%, rgba(242, 180, 101, 0.22), transparent 70%),
-        radial-gradient(ellipse 280px 210px at 82% 70%, rgba(177, 186, 227, 0.32), transparent 70%),
+        radial-gradient(ellipse 300px 200px at 18% 20%, rgba(242, 180, 101, 0.18), transparent 70%),
+        radial-gradient(ellipse 280px 210px at 82% 70%, rgba(177, 186, 227, 0.24), transparent 70%),
         transparent;
+}
+
+.experience-section.section-padding {
+    padding-top: 0;
 }
 
 .experience-list {
@@ -848,12 +1138,16 @@ main {
 
 .experience-item {
     align-items: flex-start;
-    background: rgba(255, 255, 255, 0.54);
-    border: 1px solid rgba(58, 45, 50, 0.09);
-    border-radius: var(--radius-medium);
     display: flex;
     gap: 1.15rem;
+    border-top: 1px solid rgba(58, 45, 50, 0.1);
+    padding-top: 22px;
     padding: 28px;
+}
+
+.experience-item:first-child {
+    border-top: 0;
+    padding-top: 0;
 }
 
 .experience-item i {
@@ -882,10 +1176,10 @@ main {
 
 .google-reviews-section {
     background:
-        radial-gradient(ellipse 320px 210px at 20% 18%, rgba(177, 186, 227, 0.28), transparent 72%),
-        radial-gradient(ellipse 320px 220px at 84% 84%, rgba(242, 180, 101, 0.24), transparent 72%),
+        radial-gradient(ellipse 320px 210px at 20% 18%, rgba(177, 186, 227, 0.22), transparent 72%),
+        radial-gradient(ellipse 320px 220px at 84% 84%, rgba(242, 180, 101, 0.2), transparent 72%),
         transparent;
-    padding: 70px 0 82px;
+    padding: 0 0 68px;
 }
 
 .reviews-header {
@@ -919,9 +1213,6 @@ main {
 
 .google-rating-card {
     align-items: center;
-    background: rgba(255, 255, 255, 0.56);
-    border: 1px solid rgba(58, 45, 50, 0.1);
-    border-radius: 18px;
     display: flex;
     gap: 16px;
     min-width: 270px;
@@ -973,16 +1264,17 @@ main {
 }
 
 .review-card {
-    background: rgba(255, 255, 255, 0.52);
+    background: rgba(255, 255, 255, 0.56);
     border: 1px solid rgba(58, 45, 50, 0.09);
-    border-radius: 18px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(58, 45, 50, 0.06);
     min-height: 270px;
     padding: 28px;
 }
 
 .review-card-featured {
     background:
-        radial-gradient(circle at 85% 10%, rgba(177, 186, 227, 0.35), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(177, 186, 227, 0.24), transparent 34%),
         rgba(255, 255, 255, 0.64);
 }
 
@@ -1029,34 +1321,25 @@ main {
     margin: 18px 0 0;
 }
 
-.final-cta-section {
-    background: transparent;
-    padding-top: 96px;
-}
-
-.final-cta {
-    background:
-        radial-gradient(circle at 16% 22%, rgba(242, 180, 101, 0.36), transparent 30%),
-        radial-gradient(circle at 88% 78%, rgba(177, 186, 227, 0.48), transparent 28%),
-        rgba(255, 255, 255, 0.46);
-    border: 1px solid rgba(58, 45, 50, 0.08);
-    border-radius: 34px;
-    padding: clamp(42px, 7vw, 86px) 24px;
-}
-
 @media (max-width: 1199.98px) {
     .hero-section {
-        height: clamp(520px, 76svh, 600px);
+        height: clamp(480px, 72svh, 560px);
     }
 
     .hero-title {
-        font-size: clamp(2.8rem, 5vw, 3.35rem);
+        font-size: clamp(2.8rem, 5vw, 3.75rem);
     }
 
     .hero-main-portrait {
         height: 270px;
         left: 45%;
         width: 215px;
+    }
+
+    .hero-orbit {
+        height: 310px;
+        left: 36%;
+        width: 310px;
     }
 
     .hero-booking-form {
@@ -1097,20 +1380,16 @@ main {
     .lookbook-title h2 {
         font-size: clamp(3.7rem, 7vw, 5.4rem);
     }
-
-    .lookbook-grid {
-        grid-template-rows: 230px 230px;
-    }
 }
 
 @media (max-width: 991.98px) {
     .hero-section {
-        height: clamp(500px, 72svh, 570px);
+        height: clamp(470px, 68svh, 540px);
     }
 
     .hero-copy {
         max-width: 340px;
-        top: 44%;
+        top: 36%;
     }
 
     .hero-main-portrait {
@@ -1118,6 +1397,27 @@ main {
         left: 50%;
         top: 3%;
         width: 187px;
+    }
+
+    .hero-orbit {
+        height: 255px;
+        left: 45%;
+        top: 10px;
+        width: 255px;
+    }
+
+    .orbit-photo {
+        border-width: 4px;
+    }
+
+    .orbit-photo-one {
+        height: 58px;
+        width: 58px;
+    }
+
+    .orbit-photo-two {
+        height: 66px;
+        width: 66px;
     }
 
     .hero-booking-form {
@@ -1158,20 +1458,6 @@ main {
         font-size: 0.9rem;
     }
 
-    .hero-small-badge {
-        left: 3%;
-        width: 80px;
-    }
-
-    .scallop-frame {
-        height: 68px;
-        width: 68px;
-    }
-
-    .hero-small-badge p {
-        font-size: 0.65rem;
-    }
-
     .petal-two,
     .petal-four {
         display: none;
@@ -1191,29 +1477,6 @@ main {
         max-width: 420px;
     }
 
-    .lookbook-filters {
-        justify-content: flex-start;
-        margin-bottom: 32px;
-    }
-
-    .lookbook-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: repeat(4, 240px);
-    }
-
-    .look-card-tall {
-        grid-row: span 2;
-    }
-
-    .look-card-wide {
-        grid-column: span 1;
-    }
-
-    .about-salon-card {
-        grid-template-columns: 1fr;
-        max-width: 720px;
-    }
-
     .reviews-header {
         grid-template-columns: 1fr;
     }
@@ -1228,7 +1491,7 @@ main {
     }
 
     .questions-section {
-        padding: 50px 0 56px;
+        padding: 18px 0 40px;
     }
 
     .questions-copy p {
@@ -1242,7 +1505,7 @@ main {
     }
 
     .intro-section.lab-section {
-        padding: 50px 0 58px;
+        padding: 18px 0 30px;
     }
 
     .lab-copy {
@@ -1271,8 +1534,8 @@ main {
         place-items: center;
     }
 
-    .hero-small-badge,
     .hero-main-portrait,
+    .hero-orbit,
     .hero-side-note,
     .hero-side-portrait,
     .hero-stat,
@@ -1282,8 +1545,8 @@ main {
         transform: none;
     }
 
-    .hero-small-badge {
-        display: none;
+    .hero-ambient {
+        opacity: 0.75;
     }
 
     .hero-main-portrait {
@@ -1291,6 +1554,10 @@ main {
         justify-self: center;
         order: 1;
         width: min(58vw, 230px);
+    }
+
+    .hero-orbit {
+        display: none;
     }
 
     .hero-side-portrait,
@@ -1328,26 +1595,22 @@ main {
         max-width: 11ch;
     }
 
-    .hero-book-btn {
+    .hero-kicker {
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+
+    .hero-actions {
+        justify-content: center;
         margin-top: 18px;
-        min-height: 42px;
-        padding: 0 24px;
     }
 
-    .about-salon-section {
-        padding: 44px 0 56px;
-    }
-
-    .about-salon-card {
-        gap: 28px;
-    }
-
-    .about-salon-content h2 {
-        margin-bottom: 22px;
+    .hero-scroll-cue {
+        display: none;
     }
 
     .google-reviews-section {
-        padding: 54px 0 64px;
+        padding: 0 0 56px;
     }
 
     .reviews-header h2 {
@@ -1360,7 +1623,11 @@ main {
     }
 
     .questions-section {
-        padding: 44px 0 50px;
+        padding: 16px 0 34px;
+    }
+
+    .questions-copy {
+        padding: 26px 22px;
     }
 
     .question-dots {
@@ -1387,13 +1654,14 @@ main {
     }
 
     .intro-section.lab-section {
-        padding: 46px 0 54px;
+        padding: 16px 0 28px;
     }
 
     .lab-copy {
         gap: 18px;
         grid-template-columns: 28px minmax(0, 1fr);
         max-width: 480px;
+        padding: 22px;
     }
 
     .lab-mark {
@@ -1415,14 +1683,6 @@ main {
     .lab-video {
         max-width: 270px;
         padding: 20px;
-    }
-
-    .lab-play {
-        font-size: 3.5rem;
-    }
-
-    .final-cta-section {
-        padding-top: 54px;
     }
 }
 
@@ -1456,19 +1716,17 @@ main {
         font-size: clamp(2.15rem, 12vw, 3.05rem);
     }
 
-    .about-feature {
-        gap: 14px;
-        grid-template-columns: 38px minmax(0, 1fr);
+    .hero-actions {
+        width: 100%;
     }
 
-    .about-icon {
-        font-size: 1.1rem;
-        height: 36px;
-        width: 36px;
+    .questions-copy {
+        padding: 22px 18px;
     }
 
     .review-card {
         min-height: 0;
+        border-radius: 18px;
         padding: 24px;
     }
 
@@ -1507,59 +1765,9 @@ main {
         font-size: clamp(3rem, 14vw, 4.4rem);
     }
 
-    .lookbook-filters {
-        flex-wrap: nowrap;
-        gap: 10px;
-        margin-left: auto;
-        margin-right: auto;
-        max-width: 100%;
-        overflow-x: auto;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-    }
-
-    .lookbook-filters::-webkit-scrollbar {
-        display: none;
-    }
-
-    .filter-pill {
-        min-width: auto;
-        padding: 10px 18px;
-    }
-
-    .lookbook-grid {
-        display: block;
-    }
-
-    .look-card {
-        aspect-ratio: 4 / 5;
-        margin-bottom: 16px;
-    }
-
-    .look-card-wide {
-        aspect-ratio: 16 / 10;
-    }
-
-    .look-card-content {
-        bottom: 20px;
-        left: 20px;
-        right: 20px;
-    }
-
-    .look-card-content h3 {
-        font-size: 1.85rem;
-    }
-
     .experience-item {
         padding: 22px;
-    }
-
-    .experience-item {
         flex-direction: column;
-    }
-
-    .final-cta-section {
-        padding-bottom: 68px;
     }
 }
 
@@ -1590,14 +1798,12 @@ main {
 
     .intro-section.lab-section,
     .questions-section,
-    .about-salon-section,
     .google-reviews-section {
         padding-left: 0;
         padding-right: 0;
     }
 
     .lab-copy p,
-    .about-feature p,
     .experience-item p {
         font-size: 0.9rem;
     }
@@ -1619,26 +1825,16 @@ main {
     }
 
     .lookbook-note {
-        font-size: 0.96rem;
-        line-height: 1.55;
+        justify-content: flex-start;
     }
 
-    .look-card-content {
-        bottom: 18px;
-        left: 18px;
-        max-width: calc(100% - 36px);
-        right: 18px;
+    .lookbook-button {
+        min-height: 42px;
+        padding: 0 20px;
     }
 
-    .look-card-content span {
-        font-size: 0.66rem;
-        margin-bottom: 12px;
-        padding: 7px 10px;
-    }
-
-    .look-card-content h3 {
-        font-size: 1.55rem;
-        margin-bottom: 18px;
+    .lab-copy {
+        padding: 20px;
     }
 
     .reviews-header {
@@ -1653,12 +1849,10 @@ main {
 
     .google-rating-card {
         align-items: flex-start;
-        border-radius: 16px;
-        padding: 18px;
+        padding: 18px 0;
     }
 
     .review-card {
-        border-radius: 16px;
         padding: 22px;
     }
 
@@ -1667,10 +1861,6 @@ main {
         line-height: 1.34;
     }
 
-    .final-cta {
-        border-radius: 22px;
-        padding: 38px 18px;
-    }
 }
 
 @media (max-width: 380px) {
@@ -1699,7 +1889,6 @@ main {
 
     .lab-video {
         max-width: 235px;
-        padding: 16px;
     }
 
     .inline-hair {
@@ -1711,22 +1900,10 @@ main {
         font-size: 2.35rem;
     }
 
-    .filter-pill {
-        font-size: 0.78rem;
-        padding: 9px 15px;
-    }
-
-    .look-card,
-    .look-card-wide {
-        aspect-ratio: 3 / 4;
-    }
-
-    .about-feature {
-        grid-template-columns: 1fr;
-    }
-
-    .about-icon {
-        margin-bottom: 2px;
+    .lookbook-button {
+        font-size: 0.76rem;
+        min-height: 40px;
+        padding: 0 18px;
     }
 
     .google-rating-card {
@@ -1738,5 +1915,20 @@ main {
         flex-basis: 42px;
         height: 42px;
         width: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-section,
+    .hero-section *,
+    .hero-section::before {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-section {
+        --hero-shift-x: 0px !important;
+        --hero-shift-y: 0px !important;
     }
 }

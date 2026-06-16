@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'Team';
-$pageDescription = 'Meet the Lumiere Salon artists who care for every cut, color, treatment, and finish.';
+$pageDescription = 'Meet the Salon artists who care for every cut, color, treatment, and finish.';
 $bodyClass = 'team-page';
 $activePage = 'team';
 $extraCss = ['assets/css/team.css'];

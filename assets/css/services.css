@@ -28,16 +28,19 @@
 }
 
 .services-kicker {
-    color: rgba(58, 45, 50, 0.62);
-    font-size: 0.78rem;
+    align-items: center;
+    color: var(--color-purple);
+    display: inline-flex;
+    font-size: 0.76rem;
     font-weight: 800;
-    letter-spacing: 0.28em;
-    margin-bottom: 14px;
+    gap: 10px;
+    letter-spacing: 0.18em;
+    margin-bottom: 18px;
     text-transform: uppercase;
 }
 
 .services-title-line {
-    background: rgba(58, 45, 50, 0.34);
+    background: var(--color-accent);
     display: block;
     height: 1px;
     margin: 16px 0 22px;
@@ -67,44 +70,45 @@
 .services-hero-copy h1 {
     color: var(--color-text);
     font-family: var(--font-heading);
-    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+    font-size: clamp(3.15rem, 4.6vw, 4.35rem);
     font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 0.96;
+    letter-spacing: 0;
+    line-height: 0.88;
     margin: 0;
     margin-bottom: 6px;
-    max-width: 9.5ch;
+    max-width: 10ch;
     overflow-wrap: anywhere;
 }
 
 .services-hero-copy p:not(.services-kicker) {
-    color: rgba(58, 45, 50, 0.78);
-    font-size: 0.78rem;
-    line-height: 1.42;
-    margin-bottom: 8px;
-    max-width: 280px;
+    color: var(--color-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    max-width: 420px;
     overflow-wrap: anywhere;
 }
 
 .services-hero-btn,
 .services-dark-btn {
     align-items: center;
-    background: #68654d;
+    background: var(--color-text);
+    border-radius: 999px;
     color: var(--color-white);
     display: inline-flex;
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 800;
-    gap: 14px;
+    gap: 12px;
     justify-content: center;
-    letter-spacing: 0.14em;
-    min-height: 36px;
-    padding: 0 18px;
+    letter-spacing: 0.06em;
+    min-height: 44px;
+    padding: 0 28px;
     text-transform: uppercase;
 }
 
 .services-hero-btn:hover,
 .services-dark-btn:hover {
-    background: var(--color-text);
+    background: var(--color-accent);
     color: var(--color-white);
     transform: translateY(-2px);
 }
@@ -151,7 +155,7 @@
     background: rgba(255, 255, 255, 0.9);
     border-radius: 50%;
     box-shadow: 0 16px 42px rgba(58, 45, 50, 0.12);
-    color: #68654d;
+    color: var(--color-purple);
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -176,7 +180,7 @@
 }
 
 .hero-service-seal i {
-    color: #c8a577;
+    color: var(--color-accent);
     font-size: 0.46rem;
 }
 
@@ -438,7 +442,9 @@
     }
 
     .services-hero-copy h1 {
-        font-size: clamp(2.1rem, 9vw, 3rem);
+        font-size: clamp(2.35rem, 11.5vw, 3.45rem);
+        line-height: 0.98;
+        max-width: 11ch;
     }
 
     .services-hero-collage {
@@ -491,7 +497,8 @@
     }
 
     .services-hero-copy h1 {
-        font-size: clamp(1.9rem, 10vw, 2.65rem);
+        font-size: clamp(2.15rem, 12vw, 3.05rem);
+        line-height: 0.98;
     }
 
     .services-hero-copy p:not(.services-kicker) {

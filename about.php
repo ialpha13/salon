@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'About';
-$pageDescription = 'Discover the story, values, approach, and experience behind Lumiere Salon.';
+$pageDescription = 'Discover the story, values, approach, and experience behind Salon.';
 $bodyClass = 'about-page';
 $activePage = 'about';
 $extraCss = ['assets/css/about.css'];
@@ -15,7 +15,7 @@ $chapters = [
         'script' => 'Est. 2012',
         'text' => 'What started as a small studio with big dreams has grown into a space where beauty, trust, and transformation come together.',
         'image' => 'assets/images/about/salon_interior.png',
-        'alt' => 'Warm Lumiere Salon studio interior',
+        'alt' => 'Warm Salon studio interior',
     ],
     [
         'number' => '02',
@@ -43,7 +43,7 @@ $chapters = [
         'kicker' => 'Chapter 04',
         'title' => 'Leave Lighter',
         'script' => 'Beauty that lasts',
-        'text' => 'From consultation to aftercare, the Lumiere experience is designed to feel calm, elevated, and restorative.',
+        'text' => 'From consultation to aftercare, the Salon experience is designed to feel calm, elevated, and restorative.',
         'image' => 'assets/images/about/vase.png',
         'alt' => 'Soft salon detail with vase and warm shadows',
     ],

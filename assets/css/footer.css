@@ -1,9 +1,11 @@
 .site-footer.site-footer {
     background:
+        radial-gradient(ellipse 340px 180px at 10% 0%, rgba(242, 180, 101, 0.16), transparent 68%),
+        radial-gradient(ellipse 320px 170px at 88% 8%, rgba(177, 186, 227, 0.16), transparent 68%),
         linear-gradient(180deg, transparent 0 18px, #ffffff 18px 100%);
     border-top: 0;
     color: var(--color-text);
-    padding: 70px 0 0;
+    padding: 84px 0 0;
     position: relative;
 }
 
@@ -76,7 +78,7 @@
     display: grid;
     gap: clamp(32px, 5vw, 72px);
     grid-template-columns: minmax(260px, 1.25fr) minmax(120px, 0.6fr) minmax(120px, 0.6fr) minmax(120px, 0.6fr);
-    padding-bottom: 52px;
+    padding-bottom: 56px;
 }
 
 .site-footer .footer-about {
@@ -85,12 +87,22 @@
     padding-right: clamp(36px, 6vw, 88px);
 }
 
+.site-footer .footer-brand-block {
+    align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.site-footer .footer-brand-copy {
+    display: grid;
+    gap: 8px;
+    margin-top: -2px;
+}
+
 .site-footer .footer-brand {
     color: var(--color-text);
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    display: inline-flex;
 }
 
 .site-footer .footer-brand:hover,
@@ -100,26 +112,28 @@
 
 .site-footer .footer-logo {
     display: block;
-    filter: brightness(0) invert(1);
-    height: 54px;
+    filter: none;
+    height: 40px;
     object-fit: contain;
     width: auto;
+    margin-top: -4px;
 }
 
 .site-footer .footer-title {
     color: var(--color-text);
-    font-family: var(--font-body);
-    font-size: 0.92rem;
-    font-weight: 800;
+    font-family: "Caveat", cursive;
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     margin-bottom: 1.3rem;
 }
 
 .site-footer .footer-text {
-    color: var(--color-muted);
-    font-size: 0.92rem;
+    color: rgba(58, 45, 50, 0.74);
+    font-size: 0.95rem;
     line-height: 1.55;
     margin-bottom: 0;
-    max-width: 250px;
+    max-width: 320px;
 }
 
 .site-footer .footer-links,
@@ -137,11 +151,14 @@
 .site-footer .footer-links a,
 .site-footer .footer-contact a {
     color: var(--color-muted);
-    font-size: 0.84rem;
+    font-family: "Caveat", cursive;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
 }
 
 .site-footer .footer-contact i {
-    color: var(--color-beige);
+    color: var(--color-accent);
     margin-right: 0.55rem;
     width: 16px;
 }
@@ -173,28 +190,32 @@
 
 .site-footer .social-links a {
     align-items: center;
-    background: transparent;
-    border: 0;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(58, 45, 50, 0.08);
     border-radius: 999px;
+    box-shadow: 0 10px 20px rgba(58, 45, 50, 0.06);
     color: var(--color-text);
     display: inline-flex;
     font-size: 1.02rem;
-    height: auto;
+    height: 42px;
     justify-content: center;
-    width: auto;
+    width: 42px;
 }
 
 .site-footer .social-links a:hover {
-    background: transparent;
-    color: var(--color-purple);
+    background: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-white);
     transform: translateY(-2px);
 }
 
 .site-footer .footer-bottom {
     border-top: 1px solid rgba(58, 45, 50, 0.08);
     color: var(--color-muted);
-    font-size: 0.78rem;
-    padding: 22px 0;
+    font-family: "Caveat", cursive;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    padding: 20px 0 24px;
     text-align: center;
 }
 
@@ -246,6 +267,11 @@
         padding-bottom: 30px;
         padding-right: 0;
     }
+
+    .site-footer .footer-brand-block {
+        align-items: flex-start;
+        gap: 16px;
+    }
 }
 
 @media (max-width: 575.98px) {
@@ -260,17 +286,34 @@
     }
 
     .site-footer.site-footer {
-        padding-top: 58px;
+        padding-top: 72px;
     }
 
     .site-footer .footer-main {
-        gap: 26px;
+        gap: 28px;
         grid-template-columns: 1fr;
         padding-bottom: 38px;
     }
 
+    .site-footer .footer-about {
+        padding-bottom: 24px;
+    }
+
+    .site-footer .footer-logo {
+        height: 34px;
+        margin-top: -2px;
+    }
+
+    .site-footer .footer-title {
+        margin-bottom: 1rem;
+    }
+
     .site-footer .footer-text {
         max-width: 100%;
+    }
+
+    .site-footer .footer-bottom {
+        font-size: 0.94rem;
     }
 }
 
